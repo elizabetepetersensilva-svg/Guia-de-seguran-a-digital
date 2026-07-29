@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Segurança Digital para a Melhor Idade</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-50 text-slate-800 font-normal-size min-h-screen flex flex-col pb-16">
+
+    <div class="sticky top-0 z-50 bg-indigo-900 text-white shadow-md">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center space-x-2">
+                <i data-lucide="shield-check" class="w-8 h-8 text-emerald-400"></i>
+                <span class="font-bold text-lg md:text-xl tracking-wide">Internet Segura</span>
+            </div>
+            
+            <div class="flex flex-wrap items-center gap-3">
+                <span class="text-sm font-medium mr-1 hidden sm:inline">Acessibilidade:</span>
+                
+                <div class="inline-flex rounded-md shadow-sm bg-indigo-800 p-1" role="group">
+                    <button onclick="changeFontSize('normal')" class="px-3 py-1 text-sm font-semibold rounded hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-emerald-400" title="Texto Padrão">A</button>
+                    <button onclick="changeFontSize('large')" class="px-3 py-1 text-base font-semibold rounded hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-emerald-400" title="Texto Grande">A+</button>
+                    <button onclick="changeFontSize('extra')" class="px-3 py-1 text-lg font-bold rounded hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-emerald-400" title="Texto Muito Grande">A++</button>
+                </div>
+
+                <button onclick="toggleHighContrast()" class="flex items-center space-x-1 px-3 py-2 bg-indigo-800 hover:bg-indigo-700 rounded-md text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-400">
+                    <i data-lucide="contrast" class="w-4 h-4"></i>
+                    <span>Contraste</span>
+                </button>
+
+                <button onclick="toggleAudioGuide()" id="audio-btn" class="flex items-center space-x-1 px-3 py-2 bg-emerald-600 hover:bg-emerald-500 rounded-md text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-white">
+                    <i data-lucide="volume-2" class="w-4 h-4"></i>
+                    <span>Ouvir Texto</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <header class="bg-gradient-to-r from-indigo-800 to-blue-700 text-white py-12 px-4 text-center">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-3xl md:text-5xl font-black mb-4 leading-tight">Navegar na Internet com Segurança é um Direito Seu!</h1>
+            <p class="text-lg md:text-2xl text-indigo-100 max-w-2xl mx-auto mb-6">
+                Aprenda a se proteger de golpes, conheça seus direitos e navegue de forma tranquila e autônoma.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="#dicas" class="bg-emerald-500 hover:bg-emerald-400 text-slate-900 font-bold px-6 py-3 rounded-full text-lg shadow-lg hover:shadow-xl transition flex items-center gap-2">
+                    <i data-lucide="book-open" class="w-5 h-5"></i> Dicas de Segurança
+                </a>
+                <a href="#direitos" class="bg-purple-500 hover:bg-purple-400 text-white font-bold px-6 py-3 rounded-full text-lg shadow-lg hover:shadow-xl transition flex items-center gap-2">
+                    <i data-lucide="scale" class="w-5 h-5"></i> Seus Direitos
+                </a>
+                <a href="#simulador" class="bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold px-6 py-3 rounded-full text-lg shadow-lg hover:shadow-xl transition flex items-center gap-2">
+                    <i data-lucide="gamepad-2" class="w-5 h-5"></i> Treinar com o Jogo
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-10 flex-grow grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <section class="lg:col-span-2 space-y-12">
+            
+            <div id="dicas" class="space-y-8">
+                <div class="flex items-center space-x-3 border-b-2 border-indigo-100 pb-3">
+                    <i data-lucide="shield" class="w-8 h-8 text-indigo-600"></i>
+                    <h2 class="text-2xl md:text-3xl font-bold text-indigo-900">Manual Prático de Segurança</h2>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 shadow-md border-l-8 border-amber-500 hover:shadow-lg transition">
+                    <div class="flex items-start gap-4">
+                        <div class="bg-amber-100 p-3 rounded-full text-amber-600 shrink-0">
+                            <i data-lucide="smartphone" class="w-8 h-8"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl md:text-2xl font-bold text-slate-900 mb-2">1. Golpe do Falso Pix ou Falso Atendente</h3>
+                            <p class="text-slate-600 leading-relaxed mb-4">
+                                Alguém liga ou manda mensagem fingindo ser do seu banco, dizendo que há uma "falha de segurança" e pede para você fazer um Pix para "cancelar".
+                            </p>
+                            <div class="bg-amber-50 p-4 rounded-xl border border-amber-200">
+                                <span class="font-bold text-amber-800 block mb-1">Como se Proteger:</span>
+                                <ul class="list-disc pl-5 space-y-1 text-slate-700">
+                                    <li><strong>O banco nunca liga pedindo para fazer Pix.</strong></li>
+                                    <li>Desligue o telefone imediatamente.</li>
+                                    <li>Ligue para o número no verso do seu cartão físico.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 shadow-md border-l-8 border-red-500 hover:shadow-lg transition">
+                    <div class="flex items-start gap-4">
+                        <div class="bg-red-100 p-3 rounded-full text-red-600 shrink-0">
+                            <i data-lucide="alert-triangle" class="w-8 h-8"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl md:text-2xl font-bold text-slate-900 mb-2">2. Links de "Sorteios" ou "Atualização Cadastral"</h3>
+                            <p class="text-slate-600 leading-relaxed mb-4">
+                                Mensagens no WhatsApp ou SMS que dizem que ganhou um prêmio ou precisa atualizar os seus dados clicando num link.
+                            </p>
+                            <div class="bg-red-50 p-4 rounded-xl border border-red-200">
+                                <span class="font-bold text-red-800 block mb-1">Como se Proteger:</span>
+                                <ul class="list-disc pl-5 space-y-1 text-slate-700">
+                                    <li><strong>Não clique em links de desconhecidos.</strong></li>
+                                    <li>Na dúvida, peça ajuda a um familiar de confiança.</li>
+                                    <li>Sorteios em que não se inscreveu são sempre falsos.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="direitos" class="space-y-8 pt-4">
+                <div class="flex items-center space-x-3 border-b-2 border-purple-100 pb-3">
+                    <i data-lucide="scale" class="w-8 h-8 text-purple-600"></i>
+                    <h2 class="text-2xl md:text-3xl font-bold text-purple-900">Seus Direitos no Mundo Digital</h2>
+                </div>
+
+                <div class="bg-purple-50 rounded-2xl p-6 border border-purple-200 shadow-md">
+                    <p class="text-purple-900 font-semibold mb-6 leading-relaxed">
+                        A lei protege os cidadãos no ambiente virtual. A pessoa idosa tem garantias fundamentais para usar a internet com dignidade e privacidade.
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-white p-5 rounded-xl border border-purple-100 shadow-sm">
+                            <div class="flex items-center gap-3 mb-2">
+                                <i data-lucide="lock" class="w-6 h-6 text-purple-600"></i>
+                                <h3 class="font-bold text-lg text-slate-900">Proteção de Dados (LGPD)</h3>
+                            </div>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Os seus dados pessoais não podem ser vendidos ou partilhados por empresas sem a sua autorização explícita.
+                            </p>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-xl border border-purple-100 shadow-sm">
+                            <div class="flex items-center gap-3 mb-2">
+                                <i data-lucide="undo" class="w-6 h-6 text-purple-600"></i>
+                                <h3 class="font-bold text-lg text-slate-900">Direito de Arrependimento</h3>
+                            </div>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Comprou algo online e arrependeu-se? A lei garante até <strong>7 dias</strong> para cancelar e receber 100% do dinheiro de volta.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-blue-900 text-white rounded-2xl p-6 shadow-md">
+                <h3 class="text-xl font-bold mb-3 flex items-center gap-2">
+                    <i data-lucide="phone-call" class="w-6 h-6 text-emerald-400"></i> Fui vítima de um golpe?
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-slate-900">
+                    <div class="bg-white p-4 rounded-xl">
+                        <span class="font-bold text-blue-900 block">Polícia / Emergência</span>
+                        <p class="text-lg font-black">Ligue 190</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl">
+                        <span class="font-bold text-blue-900 block">Seu Banco</span>
+                        <p class="text-sm font-semibold text-slate-600">Use o número de SAC atrás do seu cartão.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <aside class="space-y-8">
+            <section id="simulador" class="bg-white rounded-2xl p-6 shadow-lg border border-indigo-100">
+                <div class="flex items-center space-x-2 border-b-2 border-indigo-100 pb-3 mb-4">
+                    <i data-lucide="gamepad-2" class="w-6 h-6 text-indigo-600"></i>
+                    <h2 class="text-xl font-bold text-indigo-900">Jogo: É Golpe ou Seguro?</h2>
+                </div>
+
+                <div id="game-container">
+                    <div class="mb-4">
+                        <div class="flex justify-between items-center text-sm font-bold text-slate-500 mb-2">
+                            <span>Pergunta <span id="current-question-num">1</span> de 4</span>
+                            <span class="text-indigo-600">Pontos: <span id="game-score">0</span></span>
+                        </div>
+                        <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+                            <div id="game-progress" class="bg-indigo-600 h-2 w-1/4 transition-all duration-300"></div>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 mb-6 min-h-[140px] flex flex-col justify-center">
+                        <p id="scenario-text" class="text-slate-800 font-semibold text-center italic">Carregando...</p>
+                    </div>
+
+                    <div class="space-y-3">
+                        <button onclick="checkAnswer(true)" class="w-full py-4 bg-red-600 hover:bg-red-700 text-white font-bold text-lg rounded-xl shadow-md active:scale-95 transition-transform flex items-center justify-center gap-2">
+                            <i data-lucide="alert-octagon" class="w-5 h-5"></i> CUIDADO, É GOLPE!
+                        </button>
+                        <button onclick="checkAnswer(false)" class="w-full py-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-lg rounded-xl shadow-md active:scale-95 transition-transform flex items-center justify-center gap-2">
+                            <i data-lucide="check-circle-2" class="w-5 h-5"></i> PARECE SEGURO
+                        </button>
+                    </div>
+
+                    <div id="game-feedback" class="hidden mt-6 p-4 rounded-xl text-center">
+                        <p id="feedback-title" class="font-black text-xl mb-1"></p>
+                        <p id="feedback-desc" class="text-slate-700 text-sm md:text-base leading-relaxed mb-4"></p>
+                        <button onclick="nextQuestion()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-2 rounded-lg text-sm">Continuar</button>
+                    </div>
+                </div>
+
+                <div id="game-result" class="hidden text-center py-6">
+                    <i data-lucide="trophy" class="w-16 h-16 text-yellow-500 mx-auto mb-4 animate-bounce"></i>
+                    <h3 class="text-2xl font-bold text-slate-900 mb-2">Treinamento Concluído!</h3>
+                    <p class="text-lg mb-4 text-slate-600">Pontuação: <span id="final-score" class="font-black text-indigo-600">0</span>/4</p>
+                    <button onclick="restartGame()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-3 rounded-xl shadow">Jogar Novamente</button>
+                </div>
+            </section>
+        </aside>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
